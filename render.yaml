@@ -1,12 +1,15 @@
-version: 1
+version: "1"
 services:
   - type: web
-    name: わかめtube Plus
-    env: node
+    name: wkt-plus
+    runtime: node
     plan: free
-    buildCommand: npm install
+    buildCommand: npm install --legacy-peer-deps
     startCommand: npm start
+    healthCheckPath: /login
     autoDeploy: true
     envVars:
       - key: NODE_VERSION
         value: 24
+      - key: NODE_ENV
+        value: production
